@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d35mo68c7kb6y"]
 
 [ext_resource type="Script" uid="uid://cqqercqtmkknr" path="res://scenes/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="FontFile" uid="uid://ccuh2hu2i4okv" path="res://fonts/k8x12_ttf_2021-05-05/k8x12L.ttf" id="2_ekxnf"]
 
 [node name="MainMenu" type="Control" unique_id=1087559895]
 layout_mode = 3
@@ -33,21 +34,32 @@ layout_mode = 2
 
 [node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=718525667]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ekxnf")
+theme_override_font_sizes/font_size = 36
+text = "餅つきゲーム"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Control" type="Control" parent="CenterContainer/VBoxContainer" unique_id=1764987844]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
 
 [node name="PlayButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=122803863]
 unique_name_in_owner = true
 layout_mode = 2
+text = "スタート"
 
 [node name="RecordsButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=958069036]
 unique_name_in_owner = true
 layout_mode = 2
+text = "プレイデータ"
 
 [node name="SettingsButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=217139918]
 unique_name_in_owner = true
 layout_mode = 2
+text = "設定"
 
 [node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=276549004]
 unique_name_in_owner = true
 layout_mode = 2
+text = "やめる"
