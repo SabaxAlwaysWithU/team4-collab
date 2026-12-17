@@ -4,20 +4,26 @@ extends Control
 @onready var records_button: Button = %RecordsButton
 @onready var settings_button: Button = %SettingsButton
 @onready var quit_button: Button = %QuitButton
-@onready var quit_dialog: ConfirmationDialog = %QuitDialog
+
+## 終了確認ダイアログ（_ready() で作る）
+var quit_dialog: ConfirmationDialog
 
 ## 終了ダイアログを閉じたあと、フォーカスを戻すボタン
 var _last_focused: Control
 
 
 func _ready() -> void:
+	# 終了確認ダイアログをコードで作る
+	quit_dialog = ConfirmationDialog.new()
+	add_child(quit_dialog)
+
 	# ボタンのシグナル
 	play_button.pressed.connect(_on_play_pressed)
 	records_button.pressed.connect(_on_records_pressed)
 	settings_button.pressed.connect(_on_settings_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
 
-	# 終了確認ダイアログ
+	# 終了確認ダイアログの設定
 	quit_dialog.title = "終了確認"
 	quit_dialog.dialog_text = "ゲームを終了しますか？"
 	quit_dialog.ok_button_text = "はい"
