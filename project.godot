@@ -11,11 +11,21 @@ config_version=5
 [application]
 
 config/name="team4-collab"
+run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Save="*uid://b2mh6dnj8sfdr"
+Game="*uid://4andhe1mr647"
+
 [display]
 
+window/size/viewport_width=640
+window/size/viewport_height=360
+window/size/window_width_override=1280
+window/size/window_height_override=960
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
