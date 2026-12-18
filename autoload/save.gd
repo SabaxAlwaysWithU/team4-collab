@@ -8,9 +8,15 @@ var onboarding_done := false   # 初回フロー（名前入力→判定調整�
 var offset_ms := 0             # 判定オフセット（ミリ秒）
 var best_scores := {}          # { 曲ID: ハイスコア }
 
+# 音量（0〜100）
+var master_volume := 80
+var music_volume := 80
+var se_volume := 80
+
 
 func _ready() -> void:
 	load_data()
+	apply_volumes()
 
 
 func load_data() -> void:
@@ -21,6 +27,9 @@ func load_data() -> void:
 	player_name = cfg.get_value("player", "name", "")
 	onboarding_done = cfg.get_value("player", "onboarding_done", false)
 	offset_ms = cfg.get_value("settings", "offset_ms", 0)
+	master_volume = cfg.get_value("audio", "master", 80)
+	music_volume = cfg.get_value("audio", "music", 80)
+	se_volume = cfg.get_value("audio", "se", 80)
 	best_scores = cfg.get_value("records", "best", {})
 
 
@@ -29,10 +38,30 @@ func save_data() -> void:
 	cfg.set_value("player", "name", player_name)
 	cfg.set_value("player", "onboarding_done", onboarding_done)
 	cfg.set_value("settings", "offset_ms", offset_ms)
+	cfg.set_value("audio", "master", master_volume)
+	cfg.set_value("audio", "music", music_volume)
+	cfg.set_value("audio", "se", se_volume)
 	cfg.set_value("records", "best", best_scores)
 	var err := cfg.save(PATH)
 	if err != OK:
 		push_error("セーブに失敗しました: %s" % error_string(err))
+
+
+## 今の音量を実際のオーディオバスに反映する
+func apply_volumes() -> void:
+	_set_bus_volume("Master", master_volume)
+	_set_bus_volume("Music", music_volume)
+	_set_bus_volume("SE", se_volume)
+
+
+func _set_bus_volume(bus_name: String, volume: int) -> void:
+	var idx := AudioServer.get_bus_index(bus_name)
+	if idx == -1:
+		push_warning("オーディオバスがありません: " + bus_name)
+		return
+	# 0〜100 をデシベルに変換（人の耳に自然な変化になる）
+	AudioServer.set_bus_volume_db(idx, linear_to_db(volume / 100.0))
+	AudioServer.set_bus_mute(idx, volume == 0)
 
 
 ## ハイスコアを更新したら true を返す
@@ -49,6 +78,10 @@ func reset() -> void:
 	player_name = ""
 	onboarding_done = false
 	offset_ms = 0
+	master_volume = 80
+	music_volume = 80
+	se_volume = 80
 	best_scores = {}
+	apply_volumes()
 	if FileAccess.file_exists(PATH):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(PATH))

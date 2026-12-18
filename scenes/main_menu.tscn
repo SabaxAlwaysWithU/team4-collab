@@ -40,7 +40,7 @@ text = "餅つきゲーム"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Control" type="Control" parent="CenterContainer/VBoxContainer" unique_id=1764987844]
+[node name="Space" type="Control" parent="CenterContainer/VBoxContainer" unique_id=1764987844]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 
