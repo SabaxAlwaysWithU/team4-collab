@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cihf4lynp3jdt"]
+
+[ext_resource type="Script" uid="uid://c20hcgkl48a7s" path="res://scenes/credits.gd" id="1_0bpdh"]
+
+[node name="Credits" type="Control" unique_id=40458717]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0bpdh")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=24168300]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.03137255, 0.101960786, 1)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=293018974]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ScrollContainer" unique_id=1500738737]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 36
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1

@@ -1,0 +1,20 @@
+[font_size=70][b][color=#55fa60]使用したツール・素材[/color][/b][/font_size]
+
+
+
+[font_size=60][b][color=#0004ff]ゲームエンジン[/color][/b][/font_size]
+[font_size=40]Godot Engine
+https://godotengine.org/
+
+Licensed under the MIT License.[/font_size]
+
+
+[font_size=60][b][color=#0004ff]フォント[/color][/b][/font_size]
+[font_size=40]k8x12L
+制作：門真なむ
+https://littlelimit.net/k8x12.htm[/font_size]
+
+
+[font_size=60][b][color=#0004ff]音声[/color][/b][/font_size]
+[font_size= 40]VOICEVOX:四国めたん
+https://voicevox.hiroshiba.jp/[/font_size]
