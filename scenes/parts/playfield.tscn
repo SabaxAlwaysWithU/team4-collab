@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cjstc7pppgfev"]
+
+[ext_resource type="Script" uid="uid://ci2tybbqo4n0u" path="res://scenes/parts/playfield.gd" id="1_2f2me"]
+[ext_resource type="Texture2D" uid="uid://cos8tx436ylxv" path="res://sprites/playfield/frame.png" id="2_eetwb"]
+[ext_resource type="Texture2D" uid="uid://cu2f7b6d0nc3x" path="res://sprites/playfield/hit_effect.png" id="3_x1hsd"]
+
+[node name="Playfield" type="Node2D" unique_id=964872906]
+script = ExtResource("1_2f2me")
+
+[node name="Frame" type="Sprite2D" parent="." unique_id=1038874968]
+texture = ExtResource("2_eetwb")
+centered = false
+
+[node name="Notes" type="Node2D" parent="." unique_id=150684449]
+
+[node name="KeyLights" type="Node2D" parent="." unique_id=552026267]
+
+[node name="Lane0" type="Sprite2D" parent="KeyLights" unique_id=633302074]
+visible = false
+texture = ExtResource("3_x1hsd")
+offset = Vector2(2, 312)
+
+[node name="Lane1" type="Sprite2D" parent="KeyLights" unique_id=446688263]
+visible = false
+texture = ExtResource("3_x1hsd")
+offset = Vector2(52, 312)
+
+[node name="Lane2" type="Sprite2D" parent="KeyLights" unique_id=517014913]
+visible = false
+texture = ExtResource("3_x1hsd")
+offset = Vector2(102, 312)
+
+[node name="Lane3" type="Sprite2D" parent="KeyLights" unique_id=1753044228]
+visible = false
+texture = ExtResource("3_x1hsd")
+offset = Vector2(152, 312)

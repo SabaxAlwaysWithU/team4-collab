@@ -37,6 +37,25 @@ window/stretch/aspect="expand"
 
 theme/custom_font="uid://ccuh2hu2i4okv"
 
+[input]
+
+lane_0={
+"deadzone": 0.2,
+"events": []
+}
+lane_1={
+"deadzone": 0.2,
+"events": []
+}
+lane_2={
+"deadzone": 0.2,
+"events": []
+}
+lane_3={
+"deadzone": 0.2,
+"events": []
+}
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

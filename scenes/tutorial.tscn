@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bxuuuk78baoex"]
+
+[ext_resource type="PackedScene" uid="uid://cjstc7pppgfev" path="res://scenes/parts/playfield.tscn" id="1_c13y7"]
+
+[node name="tutorial" type="Node2D" unique_id=101395439]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=459304305]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayField" parent="." unique_id=207613104 instance=ExtResource("1_c13y7")]
+
+[node name="Instruction" type="Label" parent="." unique_id=2144307981]
+offset_right = 40.0
+offset_bottom = 17.0
+
+[node name="Judgement" type="Label" parent="." unique_id=938626741]
+offset_right = 40.0
+offset_bottom = 17.0
