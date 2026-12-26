@@ -7,6 +7,8 @@ var scroll_speed = 50.0
 var scroll_position = 0.0
 var scroll_speed_accel = 1
 
+var _is_transitioning: bool = false
+
 
 func _ready() -> void:
 	var file_paths = [
@@ -50,3 +52,18 @@ func _input(event: InputEvent) -> void:
 		scroll_speed_accel = 10
 	else:
 		scroll_speed_accel = 1
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	# すでに遷移処理が始まっている場合は何もしない
+	if _is_transitioning:
+		return
+
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_ESCAPE:
+			_go_to_main_menu()
+
+func _go_to_main_menu() -> void:
+	_is_transitioning = true
+	# 入力イベントの処理中にシーンを切り替えるとエラーになることがあるため call_deferred を使う
+	get_tree().call_deferred("change_scene_to_file", "res://scenes/main_menu.tscn")
