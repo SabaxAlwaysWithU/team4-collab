@@ -67,3 +67,7 @@ func _go_to_main_menu() -> void:
 	_is_transitioning = true
 	# 入力イベントの処理中にシーンを切り替えるとエラーになることがあるため call_deferred を使う
 	get_tree().call_deferred("change_scene_to_file", "res://scenes/settings.tscn")
+
+
+func _on_button_pressed() -> void:
+	_go_to_main_menu()

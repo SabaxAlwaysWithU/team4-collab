@@ -36,3 +36,12 @@ bbcode_enabled = true
 fit_content = true
 scroll_active = false
 horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=1795039014]
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 25.0
+scale = Vector2(1.3599993, 0.99999964)
+text = "戻る"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
