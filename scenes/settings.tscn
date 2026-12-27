@@ -92,6 +92,29 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 
+[node name="GridContainer2" type="GridContainer" parent="CenterContainer/VBoxContainer" unique_id=1524650503]
+layout_mode = 2
+columns = 5
+
+[node name="FullScreen" type="Label" parent="CenterContainer/VBoxContainer/GridContainer2" unique_id=326998556]
+layout_mode = 2
+text = "フルスクリーン"
+
+[node name="space" type="Control" parent="CenterContainer/VBoxContainer/GridContainer2" unique_id=468551236]
+custom_minimum_size = Vector2(12, 0)
+layout_mode = 2
+
+[node name="FullScreenButton" type="CheckButton" parent="CenterContainer/VBoxContainer/GridContainer2" unique_id=1546258111]
+layout_mode = 2
+
+[node name="space2" type="Control" parent="CenterContainer/VBoxContainer/GridContainer2" unique_id=36725522]
+custom_minimum_size = Vector2(12, 0)
+layout_mode = 2
+
+[node name="FullScreenState" type="Label" parent="CenterContainer/VBoxContainer/GridContainer2" unique_id=915837356]
+layout_mode = 2
+text = "オフ"
+
 [node name="CalibrationButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1846406574]
 unique_name_in_owner = true
 layout_mode = 2
