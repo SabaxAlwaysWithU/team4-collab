@@ -7,6 +7,9 @@ extends Control
 @onready var music_value: Label = %MusicValue
 @onready var se_value: Label = %SEValue
 
+@onready var fullscreen_button: Button = %FullScreenButton
+@onready var fullscreen_value: Label = %FullScreenState
+
 @onready var calibration_button: Button = %CalibrationButton
 @onready var tutorial_button: Button = %TutorialButton
 @onready var credits_button: Button = %CreditsButton
@@ -28,6 +31,10 @@ func _ready() -> void:
 	master_slider.value_changed.connect(_on_master_changed)
 	music_slider.value_changed.connect(_on_music_changed)
 	se_slider.value_changed.connect(_on_se_changed)
+
+	# チェックボタンのシグナル
+	fullscreen_button.toggled.connect(_on_fullscreen_toggled)
+	_update_toggle_labels()
 
 	# ボタンのシグナル
 	calibration_button.pressed.connect(_on_calibration_pressed)
@@ -76,6 +83,27 @@ func _update_volume_labels() -> void:
 	master_value.text = str(Save.master_volume)
 	music_value.text = str(Save.music_volume)
 	se_value.text = str(Save.se_volume)
+
+
+# --- チェックボタン処理 --------------------------------------
+
+func _on_fullscreen_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		Save.fullscreen_state = true
+	else :
+		Save.fullscreen_state = false
+
+	_update_toggle_labels()
+	Save.set_game_screen_mode()
+
+func _update_toggle_labels() -> void:
+	if Save.fullscreen_state:
+		fullscreen_value.text = "オン"
+		fullscreen_button.set_pressed_no_signal(true)
+
+	else :
+		fullscreen_value.text = "オフ"
+		fullscreen_button.set_pressed_no_signal(false)
 
 
 # --- ボタン処理 ---------------------------------------------
