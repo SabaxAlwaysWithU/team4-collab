@@ -48,8 +48,8 @@ func _exit_tree() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	# Esc / Bボタンでメインメニューへ戻る
 	if event.is_action_pressed("ui_cancel"):
-		_on_back_pressed()
 		get_viewport().set_input_as_handled()
+		_on_back_pressed()
 
 
 # --- 音量 ---------------------------------------------------
