@@ -25,8 +25,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 12.0
-offset_right = 12.0
+offset_left = -1.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -89,6 +91,30 @@ unique_name_in_owner = true
 layout_mode = 2
 
 [node name="SEValue" type="Label" parent="CenterContainer/VBoxContainer/GridContainer" unique_id=295765061]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="GridContainer2" type="GridContainer" parent="CenterContainer/VBoxContainer" unique_id=1524650503]
+layout_mode = 2
+columns = 5
+
+[node name="FullScreen" type="Label" parent="CenterContainer/VBoxContainer/GridContainer2" unique_id=326998556]
+layout_mode = 2
+text = "フルスクリーン"
+
+[node name="space" type="Control" parent="CenterContainer/VBoxContainer/GridContainer2" unique_id=468551236]
+custom_minimum_size = Vector2(12, 0)
+layout_mode = 2
+
+[node name="FullScreenButton" type="CheckButton" parent="CenterContainer/VBoxContainer/GridContainer2" unique_id=1546258111]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="space2" type="Control" parent="CenterContainer/VBoxContainer/GridContainer2" unique_id=36725522]
+custom_minimum_size = Vector2(12, 0)
+layout_mode = 2
+
+[node name="FullScreenState" type="Label" parent="CenterContainer/VBoxContainer/GridContainer2" unique_id=915837356]
 unique_name_in_owner = true
 layout_mode = 2
 
