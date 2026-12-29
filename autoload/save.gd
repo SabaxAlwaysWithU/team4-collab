@@ -13,10 +13,14 @@ var master_volume := 80
 var music_volume := 80
 var se_volume := 80
 
+# フルスクリーン状態
+var fullscreen_state := false
+
 
 func _ready() -> void:
 	load_data()
 	apply_volumes()
+	set_game_screen_mode()
 
 
 func load_data() -> void:
@@ -31,6 +35,7 @@ func load_data() -> void:
 	music_volume = cfg.get_value("audio", "music", 80)
 	se_volume = cfg.get_value("audio", "se", 80)
 	best_scores = cfg.get_value("records", "best", {})
+	fullscreen_state = cfg.get_value("screen", "size", false)
 
 
 func save_data() -> void:
@@ -42,6 +47,7 @@ func save_data() -> void:
 	cfg.set_value("audio", "music", music_volume)
 	cfg.set_value("audio", "se", se_volume)
 	cfg.set_value("records", "best", best_scores)
+	cfg.set_value("screen", "size", fullscreen_state)
 	var err := cfg.save(PATH)
 	if err != OK:
 		push_error("セーブに失敗しました: %s" % error_string(err))
@@ -73,6 +79,15 @@ func submit_score(song_id: String, score: int) -> bool:
 	return false
 
 
+## スクリーン設定切り替え
+func set_game_screen_mode() -> void:
+	if fullscreen_state:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+
+
+
 ## デバッグ用：セーブを消して初回状態に戻す
 func reset() -> void:
 	player_name = ""
@@ -82,6 +97,7 @@ func reset() -> void:
 	music_volume = 80
 	se_volume = 80
 	best_scores = {}
+	fullscreen_state = false
 	apply_volumes()
 	if FileAccess.file_exists(PATH):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(PATH))

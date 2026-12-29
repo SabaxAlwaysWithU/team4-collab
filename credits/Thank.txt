@@ -1,0 +1,14 @@
+
+
+
+[font_size=60]
+[rainbow freq=2.0 sat=1 val=1]Thank you for playing![/rainbow]
+[/font_size]
+
+
+
+
+
+
+
+[b]    [/b]
