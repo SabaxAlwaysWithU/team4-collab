@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b6judpp1nxvs6"]
 
-[ext_resource type="Script" uid="uid://bbujj3tyquxt3" path="res://settings.gd" id="1_5p8wc"]
+[ext_resource type="Script" uid="uid://bbujj3tyquxt3" path="res://scenes/settings.gd" id="1_5p8wc"]
 
 [node name="Settings" type="Control" unique_id=1563829129]
 layout_mode = 3
