@@ -1,22 +1,30 @@
 [gd_scene format=3 uid="uid://bxuuuk78baoex"]
 
+[ext_resource type="Script" uid="uid://gwcvi3w3560m" path="res://scenes/tutorial.gd" id="1_8ho6b"]
 [ext_resource type="PackedScene" uid="uid://cjstc7pppgfev" path="res://scenes/parts/playfield.tscn" id="1_c13y7"]
 
 [node name="tutorial" type="Node2D" unique_id=101395439]
+script = ExtResource("1_8ho6b")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=459304305]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+color = Color(0.039785895, 0.08695977, 0.11428747, 1)
 
 [node name="PlayField" parent="." unique_id=207613104 instance=ExtResource("1_c13y7")]
+unique_name_in_owner = true
 
 [node name="Instruction" type="Label" parent="." unique_id=2144307981]
-offset_right = 40.0
-offset_bottom = 17.0
+unique_name_in_owner = true
+offset_left = 12.0
+offset_top = 48.0
+offset_right = 52.0
+offset_bottom = 65.0
+theme_override_font_sizes/font_size = 12
 
 [node name="Judgement" type="Label" parent="." unique_id=938626741]
-offset_right = 40.0
-offset_bottom = 17.0
+unique_name_in_owner = true
+offset_left = 219.0
+offset_top = 200.0
+offset_right = 421.0
+offset_bottom = 230.0
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
